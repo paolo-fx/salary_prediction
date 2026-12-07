@@ -1,0 +1,167 @@
+{
+  "winner": "random_forest",
+  "selection_metric": "validation_f1",
+  "metadata": {
+    "dataset_name": "census_adult",
+    "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "git_commit": "47b1bc02c452247b452caa4d141af78956a39461",
+    "seed": 42,
+    "train_size": 24111,
+    "test_size": 6028,
+    "validation_size": 6028,
+    "features": [
+      "age",
+      "fnlwgt",
+      "education_num",
+      "capital_gain",
+      "capital_loss",
+      "hours_per_week",
+      "workclass",
+      "education",
+      "marital_status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native_country"
+    ]
+  },
+  "candidate_results": {
+    "logistic_regression": {
+      "validation": {
+        "accuracy": 0.849535500995355,
+        "precision": 0.746268656716418,
+        "recall": 0.5996002664890073,
+        "f1": 0.6649427410417437,
+        "confusion_matrix": [
+          [
+            4221,
+            306
+          ],
+          [
+            601,
+            900
+          ]
+        ]
+      },
+      "validation_run_id": "bfb499b5bf22427f809642bc29c395b8"
+    },
+    "random_forest": {
+      "validation": {
+        "accuracy": 0.8638022561380225,
+        "precision": 0.7891156462585034,
+        "recall": 0.6182544970019986,
+        "f1": 0.69331341053418,
+        "confusion_matrix": [
+          [
+            4279,
+            248
+          ],
+          [
+            573,
+            928
+          ]
+        ]
+      },
+      "validation_run_id": "643f95d292fb4984b2ad8b6345ed8a85"
+    }
+  },
+  "test_metrics_winner_only": {
+    "accuracy": 0.8633045786330458,
+    "precision": 0.7758761206193969,
+    "recall": 0.6342438374417055,
+    "f1": 0.6979472140762464,
+    "confusion_matrix": [
+      [
+        4252,
+        275
+      ],
+      [
+        549,
+        952
+      ]
+    ]
+  },
+  "model_alias": "candidate",
+  "quality": {
+    "raw_rows": 32561,
+    "cleaned_rows": 30139,
+    "dropped_rows": 2422,
+    "duplicate_rows_in_raw": 24,
+    "raw_missing_by_column": {
+      "age": 0,
+      "workclass": 1836,
+      "fnlwgt": 0,
+      "education": 0,
+      "education_num": 0,
+      "marital_status": 0,
+      "occupation": 1843,
+      "relationship": 0,
+      "race": 0,
+      "sex": 0,
+      "capital_gain": 0,
+      "capital_loss": 0,
+      "hours_per_week": 0,
+      "native_country": 583,
+      "salary": 0
+    },
+    "salary_balance": {
+      "<=50k": 0.751,
+      ">50k": 0.249
+    },
+    "categorical_cardinality": {
+      "workclass": 7,
+      "education": 16,
+      "marital_status": 7,
+      "occupation": 14,
+      "relationship": 6,
+      "race": 5,
+      "sex": 2,
+      "native_country": 41
+    },
+    "numerical_quantiles": {
+      "age": {
+        "0.01": 17.0,
+        "0.5": 37.0,
+        "0.99": 72.0
+      },
+      "fnlwgt": {
+        "0.01": 27156.42,
+        "0.5": 178417.0,
+        "0.99": 511205.0199999998
+      },
+      "education_num": {
+        "0.01": 3.0,
+        "0.5": 10.0,
+        "0.99": 16.0
+      },
+      "capital_gain": {
+        "0.01": 0.0,
+        "0.5": 0.0,
+        "0.99": 15024.0
+      },
+      "capital_loss": {
+        "0.01": 0.0,
+        "0.5": 0.0,
+        "0.99": 1980.0
+      },
+      "hours_per_week": {
+        "0.01": 10.0,
+        "0.5": 40.0,
+        "0.99": 80.0
+      }
+    }
+  },
+  "limitations": [
+    "Census Adult is historical data",
+    "Sensitive attributes may encode bias",
+    "Model is a classroom prototype; not for employment or salary decisions"
+  ],
+  "winning_run_id": "d63a5a8247fa4fc8b3d8ad599abec30e",
+  "winning_model_uri": "models:/m-ee5b43108c4b42c2a96c4d8b9dba522c",
+  "registered_model": {
+    "name": "CensusAdultIncomeClassifier",
+    "version": "3",
+    "alias": "candidate"
+  }
+}
