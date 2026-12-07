@@ -12,6 +12,7 @@ class FakeClient:
         self.report = report
         self.candidate = NS(version="3", status="READY",
                             model_id=report["winning_model_uri"].removeprefix("models:/"),
+                            source=report["winning_model_uri"],
                             run_id=report["winning_run_id"])
         self.staging = None
 
@@ -19,7 +20,7 @@ class FakeClient:
         return self.candidate if alias == "candidate" else self.staging
 
     def get_logged_model(self, model_id):
-        return NS(source_run_id=self.report["winning_run_id"])
+        return NS(model_id=model_id, source_run_id=self.report["winning_run_id"])
 
     def get_run(self, run_id):
         r, m = self.report, self.report["metadata"]
@@ -76,3 +77,35 @@ def test_alias_change_blocks_staging(setup):
     with pytest.raises(ValueError, match="changed"):
         set_staging_alias(client, verified)
     assert client.staging is None
+
+
+def test_missing_model_id_with_exact_source_can_stage(setup):
+    client, report, policy = setup
+    client.candidate.model_id = None
+    verified = verify_candidate(client, report, policy)
+    set_staging_alias(client, verified)
+    assert client.staging.version == "3"
+
+
+def test_missing_model_id_with_wrong_source_blocks(setup):
+    client, report, policy = setup
+    client.candidate.model_id = None
+    client.candidate.source = "models:/m-other"
+    with pytest.raises(ValueError, match="artifact"):
+        verify_candidate(client, report, policy)
+
+
+def test_source_changed_after_verification_blocks(setup):
+    client, report, policy = setup
+    verified = verify_candidate(client, report, policy)
+    client.candidate.source = "models:/m-other"
+    with pytest.raises(ValueError, match="changed"):
+        set_staging_alias(client, verified)
+    assert client.staging is None
+
+
+def test_wrong_run_blocks_staging(setup):
+    client, report, policy = setup
+    client.candidate.run_id = "wrong-run"
+    with pytest.raises(ValueError, match="lineage"):
+        verify_candidate(client, report, policy)

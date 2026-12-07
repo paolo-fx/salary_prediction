@@ -4,6 +4,15 @@ import math
 from salary_prediction.job.quality_gate import METRICS, evaluate_gate
 
 
+def _matches_artifact(candidate, expected_model):
+    """MLflow may omit model_id; require an exact logged-model source URI."""
+    explicit_id = getattr(candidate, "model_id", None)
+    source = getattr(candidate, "source", None)
+    return (expected_model.startswith("m-")
+            and source == f"models:/{expected_model}"
+            and (explicit_id is None or explicit_id == expected_model))
+
+
 def verify_candidate(client, report, policy):
     gate = evaluate_gate(report, policy)
     if not gate["passed"]:
@@ -16,11 +25,11 @@ def verify_candidate(client, report, policy):
     if str(candidate.version) != version or candidate.status != "READY":
         raise ValueError("Candidate alias or readiness does not match report")
     expected_model = report["winning_model_uri"].removeprefix("models:/")
-    if not expected_model.startswith("m-") or candidate.model_id != expected_model:
+    if not _matches_artifact(candidate, expected_model):
         raise ValueError("Registered artifact ID differs from report")
     logged = client.get_logged_model(expected_model)
     run_id = report["winning_run_id"]
-    if logged.source_run_id != run_id or (candidate.run_id and candidate.run_id != run_id):
+    if logged.model_id != expected_model or logged.source_run_id != run_id or candidate.run_id != run_id:
         raise ValueError("Registered model lineage differs from report")
     meta = report["metadata"]
     expected_params = {"raw_sha256": meta["dataset_sha256"], "seed": str(meta["seed"]),
@@ -62,7 +71,9 @@ def verify_candidate(client, report, policy):
 def set_staging_alias(client, verified):
     name, version = verified["name"], verified["version"]
     current = client.get_model_version_by_alias(name, "candidate")
-    if str(current.version) != version or current.model_id != verified["model_id"]:
+    if (str(current.version) != version or current.status != "READY"
+            or not _matches_artifact(current, verified["model_id"])
+            or current.run_id != verified["run_id"]):
         raise ValueError("Candidate changed since verification")
     client.set_registered_model_alias(name, "staging", version)
     if str(client.get_model_version_by_alias(name, "staging").version) != version:
