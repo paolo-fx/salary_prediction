@@ -1,0 +1,10 @@
+{
+  "name": "CensusAdultIncomeClassifier",
+  "version": "3",
+  "model_id": "m-ee5b43108c4b42c2a96c4d8b9dba522c",
+  "run_id": "d63a5a8247fa4fc8b3d8ad599abec30e",
+  "quality_gate": "classroom-baseline-v1",
+  "artifact_smoke_test": "passed",
+  "staging_alias_applied": true,
+  "scope": "educational registry alias, not a deployed environment or production approval"
+}

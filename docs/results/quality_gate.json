@@ -1,0 +1,80 @@
+{
+  "policy": "classroom-baseline-v1",
+  "winner": "random_forest",
+  "passed": true,
+  "checks": [
+    {
+      "name": "selection_metric",
+      "passed": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "two_compared_models",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "winner_by_validation_f1",
+      "passed": true,
+      "actual": "random_forest",
+      "expected": null
+    },
+    {
+      "name": "validation_accuracy",
+      "passed": true,
+      "actual": 0.8638022561380225,
+      "expected": 0.8
+    },
+    {
+      "name": "validation_precision",
+      "passed": true,
+      "actual": 0.7891156462585034,
+      "expected": 0.7
+    },
+    {
+      "name": "validation_recall",
+      "passed": true,
+      "actual": 0.6182544970019986,
+      "expected": 0.55
+    },
+    {
+      "name": "validation_f1",
+      "passed": true,
+      "actual": 0.69331341053418,
+      "expected": 0.65
+    },
+    {
+      "name": "validation_size",
+      "passed": true,
+      "actual": 6028,
+      "expected": 100
+    },
+    {
+      "name": "validation_confusion_matrix_consistency",
+      "passed": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "dataset_sha256",
+      "passed": true,
+      "actual": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+      "expected": null
+    },
+    {
+      "name": "git_commit",
+      "passed": true,
+      "actual": "47b1bc02c452247b452caa4d141af78956a39461",
+      "expected": null
+    },
+    {
+      "name": "seed",
+      "passed": true,
+      "actual": 42,
+      "expected": null
+    }
+  ],
+  "scope": "validation report only; no registry mutation or production approval"
+}

@@ -1,0 +1,124 @@
+{
+  "status": "alert",
+  "reference_rows": 23111,
+  "current_rows": 1000,
+  "drift_threshold": 0.2,
+  "missing_threshold": 0.05,
+  "min_rows": 100,
+  "features": [
+    {
+      "feature": "age",
+      "metric": "KS",
+      "distance": 0.4183345593007658,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": true
+    },
+    {
+      "feature": "fnlwgt",
+      "metric": "KS",
+      "distance": 0.02364367617152008,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "education_num",
+      "metric": "KS",
+      "distance": 0.011383410497165847,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "capital_gain",
+      "metric": "KS",
+      "distance": 0.00552429578988356,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "capital_loss",
+      "metric": "KS",
+      "distance": 0.007269006100990905,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "hours_per_week",
+      "metric": "KS",
+      "distance": 0.6905138678551339,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": true
+    },
+    {
+      "feature": "workclass",
+      "metric": "TVD",
+      "distance": 0.01891432651118516,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "education",
+      "metric": "TVD",
+      "distance": 0.031165332525637163,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "marital_status",
+      "metric": "TVD",
+      "distance": 0.01607866383972998,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "occupation",
+      "metric": "TVD",
+      "distance": 0.04009869758989226,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "relationship",
+      "metric": "TVD",
+      "distance": 0.02001207217342389,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "race",
+      "metric": "TVD",
+      "distance": 0.011206957725758315,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "sex",
+      "metric": "TVD",
+      "distance": 0.013344597810566405,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    },
+    {
+      "feature": "native_country",
+      "metric": "TVD",
+      "distance": 0.026428107827441528,
+      "reference_missing_rate": 0.0,
+      "current_missing_rate": 0.0,
+      "alert": false
+    }
+  ],
+  "alert_count": 2,
+  "mode": "Synthetic drift demo (not real production traffic)"
+}

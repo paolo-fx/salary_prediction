@@ -1,0 +1,62 @@
+{
+  "selected_by": "inner 3-fold CV F1",
+  "winner": "random_forest",
+  "seed": 42,
+  "fit_rows": 18083,
+  "validation_rows": 6028,
+  "train_sha256": "1851cdbf68284690c42597b8f8bcfeecd44e258f29bb2a78bc17de8f6eed9cee",
+  "code_commit": "4758c43e47633a1be97f4489d2db5896f8da48a9",
+  "searches": {
+    "logistic_regression": {
+      "best_params": {
+        "classifier__C": 1.0,
+        "classifier__class_weight": "balanced"
+      },
+      "best_cv_f1": 0.69085897357195,
+      "cv_candidates": 6
+    },
+    "random_forest": {
+      "best_params": {
+        "classifier__class_weight": "balanced",
+        "classifier__max_depth": null,
+        "classifier__min_samples_leaf": 2
+      },
+      "best_cv_f1": 0.7016360234233843,
+      "cv_candidates": 8
+    }
+  },
+  "tuned_validation": {
+    "accuracy": 0.8254810882548109,
+    "precision": 0.6070577014783023,
+    "recall": 0.8481012658227848,
+    "f1": 0.707615341856587,
+    "confusion_matrix": [
+      [
+        3703,
+        824
+      ],
+      [
+        228,
+        1273
+      ]
+    ]
+  },
+  "baseline_validation": {
+    "accuracy": 0.8638022561380225,
+    "precision": 0.7891156462585034,
+    "recall": 0.6182544970019986,
+    "f1": 0.69331341053418,
+    "confusion_matrix": [
+      [
+        4279,
+        248
+      ],
+      [
+        573,
+        928
+      ]
+    ]
+  },
+  "validation_f1_difference": 0.01430193132240698,
+  "scope": "exploratory training-only tuning; original validation previously inspected; no held-out test, no registry mutation"
+}

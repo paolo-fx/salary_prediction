@@ -1,0 +1,10 @@
+{
+  "requests": 30,
+  "errors": 0,
+  "model_version": "3",
+  "warmup_ms": 204.489,
+  "median_ms": 73.508,
+  "p95_ms": 90.143,
+  "max_ms": 107.66,
+  "scope": "sequential loopback HTTP; one fictional record; not a load test"
+}

@@ -1,0 +1,113 @@
+{
+  "rows": 24111,
+  "min_group_size": 100,
+  "min_class_size": 20,
+  "attributes": {
+    "sex": {
+      "groups": [
+        {
+          "group": "female",
+          "rows": 7817,
+          "eligible": true,
+          "positive_prediction_rate": 0.07534859920685685,
+          "accuracy": 0.9298963796853013,
+          "true_positive_rate": 0.5232690124858116,
+          "false_positive_rate": 0.01845444059976932,
+          "f1": 0.6272108843537415
+        },
+        {
+          "group": "male",
+          "rows": 16294,
+          "eligible": true,
+          "positive_prediction_rate": 0.26077083589051187,
+          "accuracy": 0.8246593838222659,
+          "true_positive_rate": 0.6358313817330211,
+          "false_positive_rate": 0.08871978513876455,
+          "f1": 0.6951883068387923
+        }
+      ],
+      "suppressed_groups": 0,
+      "suppressed_rows": 0,
+      "max_gap": {
+        "positive_prediction_rate": 0.185422236683655,
+        "true_positive_rate": 0.11256236924720953,
+        "false_positive_rate": 0.07026534453899523,
+        "f1": 0.06797742248505079
+      }
+    },
+    "race": {
+      "groups": [
+        {
+          "group": "amer-indian-eskimo",
+          "rows": 223,
+          "eligible": true,
+          "positive_prediction_rate": 0.07623318385650224,
+          "accuracy": 0.9237668161434978,
+          "true_positive_rate": 0.5,
+          "false_positive_rate": 0.015384615384615385,
+          "f1": 0.6222222222222222
+        },
+        {
+          "group": "asian-pac-islander",
+          "rows": 720,
+          "eligible": true,
+          "positive_prediction_rate": 0.25555555555555554,
+          "accuracy": 0.8402777777777778,
+          "true_positive_rate": 0.6666666666666666,
+          "false_positive_rate": 0.08966861598440545,
+          "f1": 0.7058823529411765
+        },
+        {
+          "group": "black",
+          "rows": 2222,
+          "eligible": true,
+          "positive_prediction_rate": 0.08280828082808281,
+          "accuracy": 0.9207920792079208,
+          "true_positive_rate": 0.5140845070422535,
+          "false_positive_rate": 0.0196078431372549,
+          "f1": 0.6239316239316239
+        },
+        {
+          "group": "other",
+          "rows": 184,
+          "eligible": false,
+          "positive_prediction_rate": 0.07608695652173914,
+          "accuracy": 0.9293478260869565,
+          "true_positive_rate": null,
+          "false_positive_rate": null,
+          "f1": null
+        },
+        {
+          "group": "white",
+          "rows": 20762,
+          "eligible": true,
+          "positive_prediction_rate": 0.21380406511896735,
+          "accuracy": 0.8514593969752432,
+          "true_positive_rate": 0.6238800511976595,
+          "false_positive_rate": 0.06715490747400772,
+          "f1": 0.6887363746467501
+        }
+      ],
+      "suppressed_groups": 0,
+      "suppressed_rows": 0,
+      "max_gap": {
+        "positive_prediction_rate": 0.1793223716990533,
+        "true_positive_rate": 0.16666666666666663,
+        "false_positive_rate": 0.07428400059979007,
+        "f1": 0.08366013071895428
+      }
+    }
+  },
+  "model": "random_forest",
+  "method": "3-fold stratified out-of-fold predictions on training data",
+  "training_sha256": "1851cdbf68284690c42597b8f8bcfeecd44e258f29bb2a78bc17de8f6eed9cee",
+  "code_commit": "596e78f236452f22b121384fbe0c0caf6619e350",
+  "seed": 42,
+  "limitations": [
+    "Fixed baseline configuration, not the exact registered artifact.",
+    "Historical census labels may encode structural inequalities.",
+    "Descriptive unweighted group gaps; not causal or legal findings.",
+    "No held-out test data, no model selection, no promotion.",
+    "Not suitable for individual employment or compensation decisions."
+  ]
+}
