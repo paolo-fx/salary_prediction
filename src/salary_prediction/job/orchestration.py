@@ -61,6 +61,11 @@ def _log_run(mlflow, pipeline, *, phase: str, model_name: str, metrics: dict,
         for key, value in pipeline.named_steps["classifier"].get_params(deep=False).items()
     })
     mlflow.log_param("validation_size", metadata["validation_size"])
+    mlflow.log_params({
+        f"classifier__{key}": str(value)
+        for key, value in pipeline.named_steps["classifier"].get_params(deep=False).items()
+    })
+    mlflow.log_param("validation_size", metadata["validation_size"])
     mlflow.log_metrics({key: value for key, value in metrics.items() if isinstance(value, float)})
     mlflow.log_dict({"confusion_matrix": metrics["confusion_matrix"],
                      "labels": ["<=50k", ">50k"]}, "metrics_details.json")
