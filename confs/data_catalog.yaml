@@ -1,0 +1,10 @@
+datasets:
+  adult:
+    name: census_adult
+    raw_path: data/raw/census.csv
+    processed_path: data/processed/adult_cleaned.parquet
+    delta_path: data/processed/salaries_delta
+    target_column: salary
+    test_size: 0.20
+    random_seed: 42
+    source_url: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
