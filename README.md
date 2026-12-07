@@ -1,52 +1,24 @@
-# esme - salary prediction
+﻿# Salary Prediction - MLOps Lab 2
 
-salarie prediction
+Projet de classification des revenus Census Adult.
 
+## Installation et execution
 
-## 1. Prerequisites
+git clone https://github.com/paolo-fx/salary_prediction.git
 
-The following tools are required:
+cd salary_prediction
 
-- [Git](https://git-scm.com/)
-- [gh](https://cli.github.com/)
-- [uv](https://docs.astral.sh/uv/)
-- [docker](https://docs.docker.com/engine/install/)
-- Python >=3.11
+powershell -ExecutionPolicy Bypass -File .\RUN_ALL_WINDOWS.ps1
 
-Verify the tools:
+## Resultats et documentation
 
-```bash
-git --version
-uv --version
-python3 --version
-gh --version
-docker --version
-```
+- [Instructions completes](README_LAB2.md)
+- [Notebook](notebooks/experiments.ipynb)
+- [Performances des modeles](docs/MODEL_REPORT.md)
+- [Reponses aux questions](docs/learning_questions.md)
+- [Monitoring](docs/monitoring_checklist.md)
 
-## Project setup
-
-This section explains the steps required to start developing for the project.
-
-### Installation Project dependencies
-
-
-```bash
-make installers ENV=local
-```
-
-You can get into your virtual environment by running:
-
-```bash
-source .venv/bin/activate
-```
-
-## Project
-
-- python_version: `3.11`
-- package_name: `salary_prediction`
-- package_version: `0.1.0`
-- project_team: `esme`
-`
-
-
-## Technical Architecture
+Meilleur modele : Random Forest.
+Accuracy : 86,33 %.
+F1-score : 69,79 %.
+Tests unitaires : 9/9.
