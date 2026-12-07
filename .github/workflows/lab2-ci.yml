@@ -1,4 +1,4 @@
-name: Lab2 unit tests
+name: Lab2 unit tests and quality gate
 on:
   push:
     paths:
@@ -7,8 +7,11 @@ on:
       - 'confs/**'
       - 'pyproject.toml'
       - 'uv.lock'
+      - 'run_quality_gate.py'
+      - 'docs/lab2_results.json'
       - '.github/workflows/lab2-ci.yml'
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -19,5 +22,13 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
-      - run: uv sync --group tests
-      - run: uv run pytest -q
+      - run: uv sync --locked --group tests
+      - run: uv run --locked pytest -q
+      - name: Validate published baseline report
+        run: uv run --locked python run_quality_gate.py --report docs/lab2_results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-gate-report
+          path: outputs/quality_gate.json
+          if-no-files-found: ignore
