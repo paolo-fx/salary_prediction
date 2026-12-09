@@ -19,8 +19,7 @@ local : ne pas le relancer dans un clone contenant les preuves V3 sans sauvegard
 MLflow utilise le port 5050. Si ce port est occupé, voir le guide
 [de vérification](docs/FINAL_VERIFICATION.md).
 
-Le fichier UCI est téléchargé si absent. Le lien Drive du professeur est
-référencé dans le guide de vérification ; son contenu n'a pas encore été comparé.
+Le fichier UCI est téléchargé si absent. Les 32 561 lignes du fichier Drive du professeur ont été vérifiées : elles correspondent exactement au fichier UCI, à l'en-tête et au saut de ligne terminal près. Voir [la preuve de provenance](docs/DATASET_PROVENANCE.md).
 
 ## Livrables
 

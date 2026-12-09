@@ -74,5 +74,4 @@ observable API, then run `uv run python run_api_benchmark.py`.
 Local educational prototype, not a production service. Model artifacts are
 trusted local files, drift thresholds and quality gates are illustrative,
 and subgroup gaps are descriptive. No use for hiring, individual salary
-decisions or other consequential decisions. The original course-provided
-file has not been independently matched against the UCI source used here.
+decisions or other consequential decisions. The course-provided CSV has been [verified against the UCI source](docs/DATASET_PROVENANCE.md): all data rows and their order match.

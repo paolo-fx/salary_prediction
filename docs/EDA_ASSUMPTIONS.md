@@ -23,4 +23,4 @@ The notebook computes numerical distributions (including 1st/50th/99th percentil
 - **Valeurs rares :** armed-forces (9), without-pay (14), holand-netherlands (1). Elles sont conservées si valides ; leur rareté peut limiter la généralisation.
 - **Valeurs extrêmes :** capital_gain et capital_loss ont une médiane nulle mais des P99 de 15 024 et 1 980. Les extrêmes de fnlwgt et des heures travaillées ne sont pas automatiquement des erreurs : pas de suppression arbitraire des valeurs valides.
 
-Ces chiffres proviennent du fichier UCI et des sorties déjà exécutées du notebook ; les données du lien Drive du professeur restent à comparer.
+Ces chiffres proviennent du fichier UCI et des sorties déjà exécutées du notebook ; les données du lien Drive du professeur ont été vérifiées et correspondent exactement aux observations UCI (voir [preuve](DATASET_PROVENANCE.md)).

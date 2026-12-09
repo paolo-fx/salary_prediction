@@ -5,11 +5,12 @@ original clone or replace its model files while verifying a fresh clone.
 
 ## Course dataset
 
-Download the instructor's [file](https://drive.google.com/file/d/1oi94gnQaAK7EM-hO4CC5GP7DV-S5UEoZ/view?usp=sharing)
-and compare its SHA-256 with data/raw/census.csv. The known UCI hash is
-5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d.
-If the hashes differ, do not overwrite the baseline: inspect the file format
-and compare normalized rows, or ask the instructor whether the UCI source is acceptable.
+The instructor CSV was checked on 2026-12-09. Its data rows exactly match
+the original UCI file; only the header and final newline differ.
+See [dataset provenance](DATASET_PROVENANCE.md).
+For optional local verification download the instructor file and run
+`uv run python verify_teacher_dataset.py PATH_TO_DOWNLOADED_CSV`.
+Do not overwrite the original raw file.
 
 ## Fresh clone
 
