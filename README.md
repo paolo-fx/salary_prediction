@@ -65,6 +65,9 @@ observable API, then run `uv run python run_api_benchmark.py`.
 - [Quality policy](docs/QUALITY_GATE.md)
 - [Subgroup audit and benchmark](docs/FAIRNESS_AUDIT.md)
 - [Monitoring checklist](docs/monitoring_checklist.md)
+- [Published experiment evidence](docs/results/)
+- [Staging and tuning](docs/STAGING_AND_TUNING.md)
+- [Final reproduction and delivery checks](docs/FINAL_VERIFICATION.md)
 
 ## Scope and limitations
 

@@ -33,4 +33,19 @@ def test_untrained_service_returns_503(monkeypatch):
         raise FileNotFoundError("missing model")
     monkeypatch.setattr(api, "_model", no_model)
     with TestClient(app) as client:
-        assert client.post("/predict", json={"records": [{"age": 30}]}).status_code == 503
+        assert client.post("/predict", json={"records": [{**{c: "private" for c in CATEGORICAL}, **{c: 30 for c in NUMERIC}}]}).status_code == 503
+
+
+def test_explicit_input_schema_rejects_bad_values():
+    record = {**{c: "private" for c in CATEGORICAL}, **{c: 30 for c in NUMERIC}}
+    with TestClient(app) as client:
+        for invalid in ({**record, "age": -1}, {**record, "age": "30"},
+                        {**record, "workclass": "?"}, {**record, "salary": ">50k"}):
+            assert client.post("/predict", json={"records": [invalid]}).status_code == 422
+
+
+def test_openapi_exposes_typed_input_and_output():
+    with TestClient(app) as client:
+        schema = client.get("/openapi.json").json()["components"]["schemas"]
+        assert set(schema["AdultRecord"]["required"]) == set(NUMERIC + CATEGORICAL)
+        assert set(schema["Prediction"]["required"]) == {"label", "probability_above_50k", "model_version"}
