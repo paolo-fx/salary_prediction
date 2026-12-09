@@ -48,6 +48,7 @@ formatters = [
 notebooks = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
+    "sweetviz>=2.3.3",
 ]
 security = [
     "bandit>=1.9.4",
